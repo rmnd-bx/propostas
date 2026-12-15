@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta expirada · {{CLIENTE}} — REMIND</title>
+<style>
+@font-face{font-family:'TT Firs Neue';font-weight:200;font-display:swap;src:url(/modelos/assets/firs-200.woff) format('woff')}
+@font-face{font-family:'TT Firs Neue';font-weight:300;font-display:swap;src:url(/modelos/assets/firs-300.woff) format('woff')}
+@font-face{font-family:'TT Firs Neue';font-weight:600;font-display:swap;src:url(/modelos/assets/firs-600.woff) format('woff')}
+:root{--u:min(1vw,1.7778vh);--pad:calc(var(--u)*7.76)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;font-family:'TT Firs Neue','Montserrat',Arial,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;overflow:hidden}
+.bg img{width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.06);animation:z 8s ease-out forwards}
+@keyframes z{to{transform:scale(1)}}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.2) 100%)}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--u)*6) var(--pad)}
+.logo{width:clamp(96px,calc(var(--u)*9.66),160px);height:auto;display:block}
+.txt{max-width:900px;margin:auto 0}
+.eye{font-size:clamp(13px,calc(var(--u)*1.6),22px);letter-spacing:.04em;color:#969696;text-transform:uppercase}
+h1{font-weight:300;font-size:clamp(42px,calc(var(--u)*6.9),110px);line-height:1.02;text-transform:uppercase;margin-top:.35em}
+p.body{font-family:'Montserrat',Arial,sans-serif;font-weight:400;font-size:clamp(15px,calc(var(--u)*1.45),20px);line-height:1.45;color:#d4d4d4;max-width:34em;margin-top:1.6em}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:2.2em;font-family:'Montserrat',Arial,sans-serif;font-weight:500;font-size:clamp(14px,calc(var(--u)*1.2),17px);color:#000;background:#fff;border:1px solid #fff;border-radius:999px;padding:14px 26px;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:#fff}
+.foot{font-family:'Montserrat',Arial,sans-serif;font-size:12px;color:#7a7a7a}
+.foot a{color:inherit}
+.r{opacity:0;transform:translateY(24px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*120ms + 150ms)}
+@keyframes in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.r,.bg img{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><img src="/modelos/assets/capa-bg2.jpg" alt=""></div>
+<main>
+  <img class="logo r" src="/modelos/assets/logo-tagline.svg" alt="REMIND® The BX Agency">
+  <div class="txt">
+    <p class="eye r" style="--d:1">Proposta comercial · {{CLIENTE}}</p>
+    <h1 class="r" style="--d:2">Esta proposta<br>expirou</h1>
+    <p class="body r" style="--d:3">Ela foi substituída por uma versão atualizada, com o escopo e os valores revisados. Acesse a proposta vigente pelo botão abaixo.</p>
+    <a class="btn r" style="--d:4" href="{{LINK}}">Ver proposta atual <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="foot r" style="--d:5">Dúvidas? Fale com a gente em <a href="mailto:contato@rmnd.com.br">contato@rmnd.com.br</a></p>
+</main>
+</body>
+</html>
