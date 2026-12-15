@@ -721,6 +721,7 @@ var PROPOSTA = {
   // Prazos: total de semanas e fases (semana inicial e final, inclusive).
   prazos: {
     semanas: 18,
+    porMes: 4,   // cronograma em meses (4 semanas por mês); tire esta linha para voltar a semanas
     fases: [
       { nome: 'Estratégia',                           inicio: 1, fim: 4 },
       { nome: 'Identidade',                           inicio: 5, fim: 10 },
@@ -828,12 +829,12 @@ var SOCIAL = [
   })();
 
   /* ---- prazos (gantt) ---- */
-  var W=P.prazos.semanas, L=7.85, TOT=86.33, cw=TOT/W, top=17.63, bot=43.60, g='';
-  g+='<span class="g-line" style="--i:'+W+';left:calc(var(--u)*'+(L+W*cw)+');top:calc(var(--v)*'+top+');height:calc(var(--v)*'+(bot-top)+')"></span>';
-  for(var k=0;k<W;k++){
-    var x=L+k*cw;
+  var W=P.prazos.semanas, per=P.prazos.porMes||1, L=7.85, TOT=86.33, cols=Math.ceil(W/per), cw=TOT/(cols*per), top=17.63, bot=43.60, g='';
+  g+='<span class="g-line" style="--i:'+cols+';left:calc(var(--u)*'+(L+cols*per*cw)+');top:calc(var(--v)*'+top+');height:calc(var(--v)*'+(bot-top)+')"></span>';
+  for(var k=0;k<cols;k++){
+    var x=L+k*per*cw;
     g+='<span class="g-line" style="--i:'+k+';left:calc(var(--u)*'+x+');top:calc(var(--v)*'+top+');height:calc(var(--v)*'+(bot-top)+')"></span>';
-    g+='<span class="g-wk" style="left:calc(var(--u)*'+x+');top:calc(var(--v)*18.28);width:calc(var(--u)*'+cw+')"><span class="g-dk">sem </span><span class="g-mb">S</span>'+(k+1)+'</span>';
+    g+='<span class="g-wk" style="left:calc(var(--u)*'+x+');top:calc(var(--v)*18.28);width:calc(var(--u)*'+(per*cw)+')">'+(per>1?'<span class="g-dk">mês </span><span class="g-mb">mês </span>':'<span class="g-dk">sem </span><span class="g-mb">S</span>')+(k+1)+'</span>';
   }
   var F=P.prazos.fases, n=F.length;
   F.forEach(function(f,i){
