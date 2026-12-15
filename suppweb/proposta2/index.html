@@ -269,7 +269,8 @@ h1,h2,h3,h4,h5{font-weight:300}
 .bar button:hover:not(:disabled),.idx-btn[aria-expanded="true"]{background:#fff;color:#000}
 .bar button:disabled{opacity:.3;cursor:default}
 .trk-w{flex:1;position:relative;display:flex;align-items:center}
-.pg{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);font-size:11px;font-weight:400;letter-spacing:.04em;color:rgba(255,255,255,.6);white-space:nowrap;pointer-events:none}
+.trk-w{gap:12px}
+.pg{flex:none;font-size:11px;line-height:1;font-weight:400;letter-spacing:.04em;color:rgba(255,255,255,.6);white-space:nowrap;pointer-events:none}
 body[data-ui="light"] .pg{color:rgba(0,0,0,.55)}
 .track{flex:1;height:2px;background:rgba(255,255,255,.2);position:relative;border-radius:2px;overflow:hidden}
 .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;transition:width .7s var(--ease)}
@@ -687,7 +688,7 @@ kbd{font-family:inherit;border:1px solid currentColor;border-radius:4px;padding:
 
 <nav class="bar" aria-label="Navegação da proposta">
   <button class="prev" type="button" aria-label="Slide anterior">← <span class="lbl">Anterior</span></button>
-  <div class="trk-w"><div class="track" aria-hidden="true"><div class="fill"></div></div><span class="pg" aria-live="polite"></span></div>
+  <div class="trk-w"><div class="track" aria-hidden="true"><div class="fill"></div></div><span class="pg" aria-live="polite"></span><div class="track" aria-hidden="true"><div class="fill fill2"></div></div></div>
   <button class="next" type="button" aria-label="Próximo slide"><span class="lbl">Próximo</span> →</button>
 </nav>
 <div class="index" id="index" hidden></div>
@@ -960,7 +961,7 @@ var SOCIAL = [
     cur=i; var s=slides[i]; s.scrollTop=0;
     void s.offsetWidth; s.classList.add('active');
     document.body.setAttribute('data-slide',String(i+1));
-    fill.style.width=((i+1)/N*100)+'%';
+    var pr=(i+1)/N; fill.style.width=(Math.min(pr,.5)*200)+'%'; var f2=document.querySelector('.fill2'); if(f2) f2.style.width=(Math.max(pr-.5,0)*200)+'%';
     var pgEl=document.querySelector('.pg'); if(pgEl) pgEl.textContent=pad2(i+1)+' / '+pad2(N);
     prevB.disabled=i===0; nextB.disabled=i===N-1;
     [].forEach.call(idx.children,function(b,k){b.classList.toggle('cur',k===i)});
