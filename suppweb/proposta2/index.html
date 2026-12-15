@@ -213,6 +213,8 @@ h1,h2,h3,h4,h5{font-weight:300}
 .eb-l{list-style:none;margin-top:calc(var(--u)*1.6)}
 .eb-l li{display:flex;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*1.12);line-height:1.2;color:#fff}
 .eb-l li+li{margin-top:calc(var(--u)*.75)}
+.eb-novo{color:#8100DD!important}
+.eb-novo small{color:#969696}
 .eb-l small{display:block;color:#969696;font-size:.88em;line-height:1.22;margin-top:.15em}
 .eb-l i{font-style:normal;flex:none;min-width:calc(var(--u)*2.6)}
 
@@ -706,16 +708,16 @@ var PROPOSTA = {
       itens: ['Momento zero: objetivos e desafios', 'Imersão de negócio e marca', 'Públicos de interesse', 'Concorrentes e referências', 'Posicionamento', 'Promessa'] },
     { titulo: 'Identidade', prazo: '6 semanas',
       itens: ['Personalidade e moodboard',
-              'Naming',
+              { t: 'Naming', novo: true },
               { t: 'Brand Reminder', sub: ['2 a 3 territórios de conceito'] },
               { t: 'Id. Visual', sub: ['Logotipo', 'Universo visual: fontes, cores, ícones, grafismos e elementos gráficos', 'Exemplos de aplicação'] },
               { t: 'Id. Verbal', sub: ['Tom de voz', 'Mensagens da marca', 'Storytelling', 'Brand field'] }] },
     { titulo: 'Experiência', prazo: '8 semanas',
       itens: [{ t: 'Brand Hub', sub: ['Sistema de aplicação estratégica e verbal'] },
-              { t: 'Modelagem das ofertas', sub: ['Arquitetura de portfólio', 'Kits e combos', 'Planos de assinatura', 'Esteira de ofertas', 'Precificação de referência'] },
-              { t: 'Embalagens de lançamento', sub: ['Até 4 SKUs', 'Artes finais e facas prontas para a gráfica'] },
-              { t: 'Site', sub: ['Conteúdo', 'Design', 'Desenvolvimento responsivo', 'Não inclusos custos com hospedagem e domínio'] },
-              { t: 'Apresentação comercial', sub: ['Conteúdo', 'Design', 'Implementação interativa, responsiva e online'] }] }
+              { t: 'Modelagem das ofertas', novo: true, sub: ['Arquitetura de portfólio', 'Kits e combos', 'Planos de assinatura', 'Esteira de ofertas', 'Precificação de referência'] },
+              { t: 'Embalagens de lançamento', novo: true, sub: ['Até 4 SKUs', 'Artes finais e facas prontas para a gráfica'] },
+              { t: 'Site', novo: true, sub: ['Conteúdo', 'Design', 'Desenvolvimento responsivo', 'Não inclusos custos com hospedagem e domínio'] },
+              { t: 'Apresentação comercial', novo: true, sub: ['Conteúdo', 'Design', 'Implementação interativa, responsiva e online'] }] }
   ],
 
   // Prazos: total de semanas e fases (semana inicial e final, inclusive).
@@ -816,7 +818,7 @@ var SOCIAL = [
       box.innerHTML=P.escopo.map(function(b,bi){
         return '<div class="a w es-bl" style="--x:'+(7.76+bi*(bw+3.8)).toFixed(3)+';--y:15;--w:'+bw.toFixed(3)+'"><div class="r" style="--d:'+(bi+1)+'">'+
           '<h3 class="eb-t">'+b.titulo+'</h3><p class="eb-p"><b>Prazo:</b> '+b.prazo+'</p><ol class="eb-l">'+
-          b.itens.map(function(t,ti){var tx=typeof t==='string'?t:t.t, sb=(t&&typeof t==='object'&&t.sub)?t.sub.map(function(x){return '<small>'+x+'</small>'}).join(''):''; return '<li><i>'+(ti<9?'0':'')+(ti+1)+'.</i><span>'+tx+sb+'</span></li>'}).join('')+'</ol></div></div>';
+          b.itens.map(function(t,ti){var tx=typeof t==='string'?t:t.t, sb=(t&&typeof t==='object'&&t.sub)?t.sub.map(function(x){return '<small>'+x+'</small>'}).join(''):''; return '<li'+(t&&t.novo?' class="eb-novo"':'')+'><i>'+(ti<9?'0':'')+(ti+1)+'.</i><span>'+tx+sb+'</span></li>'}).join('')+'</ol></div></div>';
       }).join('');
       return;
     }
