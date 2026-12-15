@@ -267,6 +267,7 @@ h1,h2,h3,h4,h5{font-weight:300}
 .bar{position:fixed;left:50%;width:calc(var(--u)*84.48);transform:translateX(-50%);bottom:max(30px,calc(var(--u)*1.8));height:52px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0;font-size:13px;font-family:'Montserrat',Arial,sans-serif;font-weight:500;color:#fff}
 .bar button{font:inherit;color:inherit;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid currentColor;border-radius:999px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s,opacity .25s;flex:none}
 .bar button:hover:not(:disabled),.idx-btn[aria-expanded="true"]{background:#fff;color:#000}
+.arw{width:1.05em;height:1.05em;display:block;flex:none}
 .bar button:disabled{opacity:.3;cursor:default}
 .trk-w{flex:1;position:relative;display:flex;align-items:center}
 .trk-w{gap:12px}
@@ -422,7 +423,8 @@ kbd{font-family:inherit;border:1px solid currentColor;border-radius:4px;padding:
   /* barra */
   .bar{left:0;width:auto;right:0;transform:none;bottom:0;height:76px;padding:0 20px 14px;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);gap:10px;font-size:12px}
   .bar .lbl,.idx-btn kbd{display:none}
-  .bar button{padding:0 0 2px;width:42px;height:42px;justify-content:center;font-size:28px;line-height:1}
+  .bar button{padding:0;width:42px;height:42px;justify-content:center}
+  .bar .arw{width:20px;height:20px}
   .bar .pg{font-size:11px}
   .index{bottom:84px}
 }
@@ -688,9 +690,9 @@ kbd{font-family:inherit;border:1px solid currentColor;border-radius:4px;padding:
 </main>
 
 <nav class="bar" aria-label="Navegação da proposta">
-  <button class="prev" type="button" aria-label="Slide anterior">← <span class="lbl">Anterior</span></button>
+  <button class="prev" type="button" aria-label="Slide anterior"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Anterior</span></button>
   <div class="trk-w"><div class="track" aria-hidden="true"><div class="fill"></div></div><span class="pg" aria-live="polite"></span><div class="track" aria-hidden="true"><div class="fill fill2"></div></div></div>
-  <button class="next" type="button" aria-label="Próximo slide"><span class="lbl">Próximo</span> →</button>
+  <button class="next" type="button" aria-label="Próximo slide"><span class="lbl">Próximo</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </nav>
 <div class="index" id="index" hidden></div>
 
